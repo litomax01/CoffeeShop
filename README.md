@@ -1,59 +1,31 @@
-# LaEsquinaDeLa24
+# La Esquina de la 24
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.27.
+Sitio web bilingüe (español / inglés) de un emprendimiento familiar ecuatoriano que une una cafetería artesanal
+y una florería: portada, nosotros, galería, vista previa del menú, contacto y una página con el menú completo.
 
-## Development server
+**Stack:** Angular 19 (componentes standalone, rutas con carga diferida) · TypeScript · SCSS · sin backend
 
-To start a local development server, run:
+## Qué muestra
+- Contenido del negocio en un solo lugar (`src/app/core/config/site.config.ts`): nombre, descripción, horarios,
+  teléfonos y redes. Cambiar un dato no obliga a tocar componentes.
+- Menú completo con categorías y precios en USD (`src/app/features/menu/menu.data.ts`).
+- Cambio de idioma sin recargar, con SEO base (metadatos y Open Graph) en `src/index.html`.
 
-```bash
-ng serve
+## Estructura
+```
+src/app/core/config   configuración central del negocio
+src/app/features      home (secciones: hero, nosotros, galería, menú, contacto) y menú
+src/app/layout        navegación y pie de página
+src/app/shared        modelos, pipes, directivas y servicio de idioma
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
+## Ejecutar
 ```bash
-ng generate component component-name
+npm install
+npm start          # http://localhost:4200
+npm run build      # salida en dist/la-esquina-de-la-24/browser
 ```
+Despliegue estático en Vercel con `vercel.json` (reescritura de rutas a `index.html`).
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Siguientes pasos posibles
+Pedidos por WhatsApp desde el menú, panel simple para editar el menú y fotos optimizadas por dispositivo.
